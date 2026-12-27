@@ -3,6 +3,7 @@
   lib,
   pkgs,
   username,
+  codex-nixpkgs,
   ...
 }:
 let
@@ -55,7 +56,7 @@ in
     pkgs.neovim-unwrapped
     pkgs.herdr
     pkgs.aerospace
-    pkgs.codex
+    codex-nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex
     pkgs.mise
     logDailySync
   ];

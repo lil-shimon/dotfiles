@@ -2,6 +2,7 @@
   description = "nix-darwin + home-manager";
 
   inputs = {
+    codex-nixpkgs.url = "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0";
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-darwin = {
       url = "github:nix-darwin/nix-darwin/master";
@@ -17,6 +18,7 @@
     {
       nix-darwin,
       home-manager,
+      codex-nixpkgs,
       ...
     }:
     let
@@ -30,7 +32,7 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit username; };
+              home-manager.extraSpecialArgs = { inherit username codex-nixpkgs; };
               home-manager.users.${username} = import ./home.nix;
             }
           ];
